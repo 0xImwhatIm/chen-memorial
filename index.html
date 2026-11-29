@@ -607,6 +607,7 @@
     .blessing { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
+  <link rel="stylesheet" href="assets/tribute/reader.css">
   <script src="memorial-calendar.js"></script>
 </head>
 <body>
@@ -648,6 +649,7 @@
         <p class="hero-lead" id="hero-lead">謝謝您和我們一起想念媽媽。</p>
         <div class="actions">
           <a class="action" id="obituary" data-primary href="https://lyls.pse.im/9vqc9f" target="_blank" rel="noopener noreferrer">龍巖電子訃聞</a>
+          <button type="button" class="action" id="tribute-open" aria-haspopup="dialog" aria-controls="tribute-reader">讀告別式追思文</button>
           <a class="action" id="hero-link" href="#dates">查看時間與地點</a>
           <a class="action" id="birthday-link" href="birthday.html" hidden>媽媽的生日小音樂會</a>
         </div>
@@ -774,6 +776,49 @@
       </div>
     </section>
   </main>
+
+  <dialog id="tribute-reader" class="tribute-reader" aria-labelledby="tribute-title">
+    <header class="tribute-header">
+      <div>
+        <time datetime="2026-11-30">2026 年 11 月 30 日</time>
+        <h1 id="tribute-title">告別式追思文</h1>
+      </div>
+      <form method="dialog"><button type="submit" class="tribute-action" autofocus>關閉</button></form>
+    </header>
+    <div class="tribute-stage">
+      <div id="tribute-screen" class="tribute-projection">
+        <div id="tribute-ruler" class="tribute-type" aria-hidden="true"></div>
+        <div id="tribute-page" class="tribute-type" aria-hidden="true"></div>
+        <span id="tribute-spoken" class="tribute-sr" role="status" aria-atomic="true"></span>
+      </div>
+      <div id="tribute-full" aria-label="追思文全文" role="region" tabindex="0" hidden>
+        <article id="tribute-manuscript">
+          <p>今天是民國115年11/30號，<wbr>距離媽媽離開我們，已經半個月了。</p>
+          <p>這段日子裡，我們忙於處理媽媽的身後事、<wbr>也藉機和眾多親友深談話家常，<wbr>試著去補足、豐富媽媽的更多面向。</p>
+          <p>媽媽真的臥床好久好久，<wbr>久到我幾乎已經快要想不起，<wbr>她過去精力充沛、朝氣蓬勃的模樣。<br>但爬梳記憶的抽屜之後，<wbr>我確信自己沒有忘記，<wbr>她那恣意自在又熱情對待生活、面對生命的身影。<br>我相信，在座各位也同樣沒有忘記。</p>
+          <p>年少時，媽媽就是青春正盛、翩翩飛舞的彩蝶，<wbr>她在YMCA充滿熱情地奉獻服務，<wbr>帶給很多人溫暖。<wbr>如果不是爸爸慧眼獨具，<wbr>今天我們兩兄弟應該會變成混血兒吧？</p>
+          <p>婚後的她，除了操持家務和育兒以外，<wbr>她也熱愛運動、熱愛網球。<wbr>她曾拖著爸爸和我們一起去球場，<wbr>然後又好氣又好笑地抱怨<wbr>爸爸為什麼總是把球打成場外全壘打。<br>媽媽，老爸現在總是窩在客廳看MLB，<wbr>早在20年前他就已經用行動告訴妳<wbr> － 他愛棒球遠勝於網球啦。</p>
+          <p>運動得意之外，她的廚藝更是一把罩。<wbr>家裡日常的三餐菜色不說，<wbr>每逢端午她所包的粽子可是被公認為<wbr>「最有阿嬤的醍醐味」。<wbr>我始終記得在家裡廚房<wbr>她把包好的粽子整串綁緊吊起、<wbr>等待水滾下鍋的那一刻。<br>蒸氣、汗水與粽香，<wbr>就是我兒時記憶裡的端午印象。</p>
+          <p>武場有了，文場她可也沒閒著。<wbr>參加台灣合唱團四處巡迴演出不在話下，<wbr>本島內演出不過癮，還常常出國去表演。<wbr>老爸甘心當司機當行李挑夫四處愛相隨，<wbr>也算得上是鶼鰈情深的美談一件。</p>
+          <p>不過媽媽可不只是個乾等老爸接送的嬌滴滴千金。<wbr>真要說起來，她開車的技術還要優於老爸。<wbr>我也一直記得小時候她把我們扔上後座<wbr>然後回頭單手倒車的模樣，帥氣。<wbr>這應該算是家族遺傳吧？<wbr>從她的爸爸、到她的手足都是開得一手好車，<wbr>但在我家這裡好像是傳媳不傳子…<wbr>她媳婦每次開完車的油耗都優於我啊…</p>
+          <p>然而人生總有遺憾，<wbr>即使前半生她過得耀眼絢爛，<wbr>她在後半生卻深受疾病的拖磨與困擾、<wbr>健康狀況日下；<wbr>即便如此，我眼中的她仍然堅強面對、<wbr>大口呼吸，直到最後閉上眼睛的那一刻。</p>
+          <p>她的一生豐富而精彩。<wbr>所以在送別的此刻，我誠摯地邀請大家，<wbr>以笑容和她告別，<wbr>畢竟她是那樣地熱情而充滿生命力。<br>當然，我也完全能夠理解<wbr>大家心中對她離去的不捨與哀慟。<wbr>如果難以帶著笑容面對的話，<wbr>那麼讓我們笑中帶淚吧；<wbr>還是不捨的話，那麼，<wbr>淚中帶笑我想媽媽她也一定能夠樂於接受的。</p>
+          <p>感謝老弟在百忙當中抽空建置了那個紀念網站。<wbr>在下一次緣分到來之前，<wbr>讓我們在思念媽媽的時候，<wbr>有個角落可以看看她、追思她，<wbr>就好像她還陪伴在我們身邊一樣。</p>
+          <p>媽媽，該走了。<wbr>無論妳是打算待在父母身邊當個乖女兒、<wbr>去到菩薩座前好修行、<wbr>或者瀟灑地開車兜風流浪，<wbr>都請妳無所罣礙地去吧。</p>
+          <p>我們終有一天會再相逢的，<wbr>我會這麼相信與等待。<br>再見，我親愛的媽媽。</p>
+        </article>
+      </div>
+    </div>
+    <footer class="tribute-footer">
+      <div class="tribute-playback">
+        <span id="tribute-position" aria-label="播放進度"></span>
+        <button type="button" id="tribute-previous" class="tribute-action" aria-label="上一行">上一行</button>
+        <button type="button" id="tribute-toggle" class="tribute-action">暫停</button>
+        <button type="button" id="tribute-next" class="tribute-action" aria-label="下一行">下一行</button>
+      </div>
+      <button type="button" id="tribute-mode" class="tribute-action">閱讀全文</button>
+    </footer>
+  </dialog>
 
   <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-caption">
     <form method="dialog"><button class="action" type="submit" autofocus>關閉照片</button></form>
@@ -1540,6 +1585,7 @@
     }
   });
 </script>
+<script type="module" src="assets/tribute/reader.js"></script>
 <script type="module" src="assets/rest-scene/story-animations.js?v=15"></script>
 <script type="module" src="assets/rest-scene/lotus-bloom.js"></script>
 </body>
