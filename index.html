@@ -452,6 +452,7 @@
     --hair: color-mix(in srgb, var(--ink) 72%, var(--bg));
     --hair-glint: var(--bg);
   }
+  .florence-story { display:block; width:100%; border:0; aspect-ratio:540 / 805; margin-top:.6rem; color-scheme:inherit; background:var(--bg); }
   .rest-scene svg { display: block; width: 100%; height: auto; }
   .rest-scene .pp { fill: var(--scene-paper); }
   .rest-scene.riverside-story {
@@ -1377,6 +1378,7 @@
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
   });
   const linkedPhoto = pageQuery.get('storyPhoto');
+  const previewStory = pageQuery.get('preview') === '1';
   const linkedIndex = dailyStories.findIndex(([id]) => id === linkedPhoto);
   // Existing story links resolve to the day its pair first appeared.
   const linkedDay = linkedIndex < 0 ? null : firstStoryDay + Math.floor(linkedIndex / storyCards.length);
@@ -1405,7 +1407,7 @@
       }
       displayedDay = day;
     }
-    const label = `${archivedDay === null ? '今天' : '回看'} · ${storyDateFormat.format(day * memorialCalendar.dayMs)}`;
+    const label = `${day > today ? '預覽' : archivedDay === null ? '今天' : '回看'} · ${storyDateFormat.format(day * memorialCalendar.dayMs)}`;
     if (storyDate.textContent !== label) storyDate.textContent = label;
     if (!turning) {
       previousStory.disabled = day <= firstStoryDay;
@@ -1465,7 +1467,9 @@
 
   function refreshDailyStories({dayNumber: taipeiDay, daysFree: elapsedDays, birthdaySeason}) {
     updateBirthdayLink(birthdaySeason);
-    if (today === undefined && linkedDay !== null && linkedDay < taipeiDay) archivedDay = linkedDay;
+    if (today === undefined && linkedDay !== null && (linkedDay < taipeiDay || (previewStory && linkedDay > taipeiDay))) {
+      archivedDay = linkedDay;
+    }
     today = taipeiDay;
     const isElectionDay = taipeiDay === electionDay;
     voteReminder.hidden = !isElectionDay;
@@ -1586,7 +1590,7 @@
   });
 </script>
 <script type="module" src="assets/tribute/reader.js"></script>
-<script type="module" src="assets/rest-scene/story-animations.js?v=15"></script>
+<script type="module" src="assets/rest-scene/story-animations.js?v=16"></script>
 <script type="module" src="assets/rest-scene/lotus-bloom.js"></script>
 </body>
 </html>

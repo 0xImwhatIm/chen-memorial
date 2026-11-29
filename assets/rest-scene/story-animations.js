@@ -133,6 +133,38 @@ function mount(link, isTree) {
   };
 }
 
+function mountFlorenceStory(link) {
+  const frame = document.createElement('iframe');
+  const theme = document.documentElement;
+  frame.className = 'florence-story';
+  frame.title = '媽媽在佛羅倫斯｜互動線稿動畫';
+  frame.loading = 'lazy';
+  frame.src = new URL('./florence.html', import.meta.url);
+  let sizeObserver;
+  function syncTheme() {
+    const art = frame.contentDocument?.documentElement;
+    if (art) art.dataset.theme = theme.dataset.theme;
+  }
+  const themeObserver = new MutationObserver(syncTheme);
+  frame.addEventListener('load', () => {
+    const art = frame.contentDocument?.querySelector('main');
+    if (!art) return;
+    syncTheme();
+    sizeObserver?.disconnect();
+    sizeObserver = new ResizeObserver(() => {
+      frame.style.height = Math.ceil(art.getBoundingClientRect().height) + 2 + 'px';
+    });
+    sizeObserver.observe(art);
+  });
+  themeObserver.observe(theme, { attributes: true, attributeFilter: ['data-theme'] });
+  link.after(frame);
+  return () => {
+    themeObserver.disconnect();
+    sizeObserver?.disconnect();
+    frame.remove();
+  };
+}
+
 export function bindStoryAnimation(link) {
   let currentId;
   let unmount;
@@ -141,6 +173,10 @@ export function bindStoryAnimation(link) {
     if (photoId === currentId) return;
     unmount?.();
     currentId = photoId;
+    if (photoId === '1993-87562d34659e-3') {
+      unmount = mountFlorenceStory(link);
+      return;
+    }
     if (photoId === '1976-4') {
       unmount = mountRiversideStory(link);
       return;
