@@ -55,9 +55,27 @@
   }
   :root[data-theme="night"] .night-sky { display:inline; }
   :root[data-theme="night"] .shop-light { opacity:1; }
+  :root[data-embedded] {
+    overflow:hidden;
+    color-scheme:light;
+    background:transparent;
+  }
+  :root[data-embedded][data-theme="night"] {
+    color-scheme:dark;
+    --text:#faf4ef; --quiet:#d9c9c6; --edge:#a58e926e; --focus:#f9dfa7;
+  }
   :root[data-embedded] main { width:100%; margin:0; }
   :root[data-embedded] body { background:transparent; }
-  :root[data-embedded] #scene { box-shadow:none; }
+  :root[data-embedded] #scene {
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    mask-image:linear-gradient(to right, transparent, black 8%, black 92%, transparent),
+               linear-gradient(to bottom, transparent, black 10%, black 91%, transparent);
+    mask-composite:intersect;
+  }
+  :root[data-embedded] .sky { opacity:.42; }
 </style>
 </head>
 <body>
