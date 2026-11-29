@@ -139,7 +139,7 @@ function mountFlorenceStory(link) {
   frame.className = 'florence-story';
   frame.title = '媽媽在佛羅倫斯｜互動線稿動畫';
   frame.loading = 'lazy';
-  frame.src = new URL('./florence.html?v=2', import.meta.url);
+  frame.src = new URL('./florence.html?v=3', import.meta.url);
   let sizeObserver;
   function syncTheme() {
     const art = frame.contentDocument?.documentElement;
