@@ -133,13 +133,13 @@ function mount(link, isTree) {
   };
 }
 
-function mountFlorenceStory(link) {
+function mountFramedStory(link, { className, title, src }) {
   const frame = document.createElement('iframe');
   const theme = document.documentElement;
-  frame.className = 'florence-story';
-  frame.title = '媽媽在佛羅倫斯｜互動線稿動畫';
+  frame.className = className;
+  frame.title = title;
   frame.loading = 'lazy';
-  frame.src = new URL('./florence.html?v=3', import.meta.url);
+  frame.src = new URL(src, import.meta.url);
   let sizeObserver;
   function syncTheme() {
     const art = frame.contentDocument?.documentElement;
@@ -174,7 +174,11 @@ export function bindStoryAnimation(link) {
     unmount?.();
     currentId = photoId;
     if (photoId === '1993-87562d34659e-3') {
-      unmount = mountFlorenceStory(link);
+      unmount = mountFramedStory(link, { className: 'florence-story', title: '媽媽在佛羅倫斯｜互動線稿動畫', src: './florence.html?v=3' });
+      return;
+    }
+    if (photoId === '1982-4') {
+      unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
     }
     if (photoId === '1976-4') {
