@@ -178,7 +178,7 @@ export function bindStoryAnimation(link) {
       return;
     }
     if (photoId === '1993-87562d34659e-8') {
-      unmount = mountFramedStory(link, { className: 'paris-story', title: '媽媽在巴黎｜互動線稿動畫', src: './paris.html' });
+      unmount = mountFramedStory(link, { className: 'paris-story', title: '媽媽在巴黎｜互動線稿動畫', src: './paris.html?v=2' });
       return;
     }
     if (photoId === '1982-4') {
