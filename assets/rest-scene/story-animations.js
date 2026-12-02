@@ -181,6 +181,14 @@ export function bindStoryAnimation(link) {
       unmount = mountFramedStory(link, { className: 'paris-story', title: '媽媽在巴黎｜互動線稿動畫', src: './paris.html?v=2' });
       return;
     }
+    if (photoId === '1992-40a5ad9dcbdb-1') {
+      unmount = mountFramedStory(link, {
+        className: 'taroko-story',
+        title: '媽媽在太魯閣｜峽谷裡的彩虹',
+        src: './taroko.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;

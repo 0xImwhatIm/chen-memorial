@@ -448,9 +448,9 @@
     --hair: color-mix(in srgb, var(--ink) 72%, var(--bg));
     --hair-glint: var(--bg);
   }
-  :is(.florence-story, .doorstep-story, .paris-story) { display:block; width:100%; border:0; aspect-ratio:540 / 805; margin-top:.6rem; background:transparent; }
+  :is(.florence-story, .doorstep-story, .paris-story, .taroko-story) { display:block; width:100%; border:0; aspect-ratio:540 / 805; margin-top:.6rem; background:transparent; }
   .doorstep-story { aspect-ratio:500 / 730; }
-  .paris-story { aspect-ratio:760 / 650; }
+  :is(.paris-story, .taroko-story) { aspect-ratio:760 / 650; }
   .rest-scene svg { display: block; width: 100%; height: auto; }
   .rest-scene .pp { fill: var(--scene-paper); }
   .rest-scene.riverside-story {
@@ -1585,7 +1585,7 @@
   });
 </script>
 <script type="module" src="assets/tribute/reader.js"></script>
-<script type="module" src="assets/rest-scene/story-animations.js?v=21"></script>
+<script type="module" src="assets/rest-scene/story-animations.js?v=22"></script>
 <script type="module" src="assets/rest-scene/lotus-bloom.js"></script>
 </body>
 </html>
