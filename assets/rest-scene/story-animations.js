@@ -177,6 +177,10 @@ export function bindStoryAnimation(link) {
       unmount = mountFramedStory(link, { className: 'florence-story', title: '媽媽在佛羅倫斯｜互動線稿動畫', src: './florence.html?v=3' });
       return;
     }
+    if (photoId === '1993-87562d34659e-8') {
+      unmount = mountFramedStory(link, { className: 'paris-story', title: '媽媽在巴黎｜互動線稿動畫', src: './paris.html' });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
