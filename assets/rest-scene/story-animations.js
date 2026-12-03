@@ -189,6 +189,14 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1979-cd6383a315c2-1') {
+      unmount = mountFramedStory(link, {
+        className: 'storybook-story',
+        title: '媽媽與哥哥｜繪本時間',
+        src: './storybook.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
