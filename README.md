@@ -29,6 +29,11 @@
 
 ## 更新紀錄
 
+### 2026-12-04｜12 月 5 日故事〈橋塔前的紅衣〉
+
+- 發布已確認的倫敦塔橋互動線稿，綁定照片 `1993-87562d34659e-6`。點媽媽會向帆船揮手，船上乘客接著回禮。帆船從左下駛入雙塔間的水道，橋面提前抬升，等船尾通過再合攏。白天點橋會升起英國國旗，夜晚會點亮橋墩並映在河面。
+- 已在正式頁驗證 12 月 5 日排程、兩則故事的配對、桌機點擊與鍵盤、模擬手機觸控、日夜同步、暫停與減少動態。已比對首頁、動畫掛載程式與動畫檔，均與發布提交相同。[正式故事頁](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1993-87562d34659e-6&preview=1#story-chapters) · [動畫提交 85aa1ae](https://github.com/0xImwhatIm/chen-memorial/commit/85aa1ae1904dbdd133a20b5e373a843c9a197668) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/47365572988)
+
 ### 2026-12-04｜整理追思網站與線稿動畫的工作指引
 
 - 整理專案的技能索引，補齊每日故事、動畫掛載、日夜模式驗證與 GitHub Pages 發布的操作順序。
