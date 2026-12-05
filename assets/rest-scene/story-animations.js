@@ -205,6 +205,14 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1981-e1e45c6ca0ee-3') {
+      unmount = mountFramedStory(link, {
+        className: 'porch-family-story',
+        title: '門廊下的一家人｜互動線稿',
+        src: './porch-family.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
