@@ -29,6 +29,11 @@
 
 ## 更新紀錄
 
+### 2026-12-06｜12 月 7 日故事〈路邊的一家人〉
+
+- 《神木下的合影》綁定《路邊的一家人》的照片 `1982-1`。點左側神木會出現白龍與祥雲，點前排哥哥會戴上銀色頭冠和發光眼鏡。依審閱微調哥哥的嘴、媽媽的左嘴角和右臉頰。
+- 正式站已驗證 12 月 7 日的故事排程與回看、日夜同步、動畫框高度、桌機滑鼠與鍵盤、模擬手機觸控和減少動態模式。 [正式故事頁](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1982-1&preview=1#story-chapters) · [動畫提交 97150c5](https://github.com/0xImwhatIm/chen-memorial/commit/97150c5cd8030daa07738c0c2fd143e1892b7b76) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/47661959738)
+
 ### 2026-12-06｜晉塔完成
 
 - 依家屬確認，12 月 6 日晉塔儀式已圓滿完成。追思版「重要日期與交通」已標示「晉塔（已完成）」。[正式行程](https://0ximwhatim.github.io/chen-memorial/?view=editorial#events)
