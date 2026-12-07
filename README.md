@@ -29,6 +29,12 @@
 
 ## 更新紀錄
 
+### 2026-12-07｜新增塔位與牌位專區
+
+- 首頁在「讀告別式追思文」旁新增「查看塔位與牌位」，使用相同閱讀介面，分列家屬提供的兩筆位置。
+- 本機與正式站皆已驗證兩筆位置的文字、日夜模式、桌機鍵盤與焦點返回、模擬手機觸控和特大字級，以及專區直達網址。也重測原有的追思文入口。
+- [正式站專區](https://0ximwhatim.github.io/chen-memorial/?view=story#memorial-locations) · [發布提交 65f5163](https://github.com/0xImwhatIm/chen-memorial/commit/65f516323c99f55d818e2ebb3e8f3a9a67f262a3) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/47845127544)
+
 ### 2026-12-07｜九重葛動畫與 12 月 6 日追思文字
 
 - 將《九重葛下的姐妹》接到 12 月 8 日〈窗簾旁的室內照〉。點任一位姐妹，藤蔓自左上垂下，九重葛開花後兩人相視一笑。依審閱調整站姿手臂、坐姿頸部與髮尾。
