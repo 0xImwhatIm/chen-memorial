@@ -29,6 +29,13 @@
 
 ## 更新紀錄
 
+### 2026-12-07｜九重葛動畫與 12 月 6 日追思文字
+
+- 將《九重葛下的姐妹》接到 12 月 8 日〈窗簾旁的室內照〉。點任一位姐妹，藤蔓自左上垂下，九重葛開花後兩人相視一笑。依審閱調整站姿手臂、坐姿頸部與髮尾。
+- 在 12 月 6 日〈門廊下的一家人〉的原始全家合照正上方加入家屬提供的台語追思文字，維持原字與標點。
+- 本機與正式站皆已驗證 12 月 6 日回看和文字位置、12 月 8 日排程、日夜同步、桌機滑鼠與鍵盤、模擬手機觸控、動畫框高度及減少動態。已比對正式站首頁、動畫掛載程式與動畫檔，均與發布提交相符。
+- [12 月 8 日故事](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1976-8&preview=1#story-chapters) · [12 月 6 日回看](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1981-e1e45c6ca0ee-3&preview=1#story-chapters) · [發布提交 dcc9f35](https://github.com/0xImwhatIm/chen-memorial/commit/dcc9f3556cf75c43574117cf7855718dcb88375a) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/47839946393)
+
 ### 2026-12-06｜12 月 7 日故事〈路邊的一家人〉
 
 - 《神木下的合影》綁定《路邊的一家人》的照片 `1982-1`。點左側神木會出現白龍與祥雲，點前排哥哥會戴上銀色頭冠和發光眼鏡。依審閱微調哥哥的嘴、媽媽的左嘴角和右臉頰。
