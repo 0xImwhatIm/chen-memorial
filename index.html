@@ -611,6 +611,18 @@
   .rights summary { cursor: pointer; padding: .35rem 0; width: fit-content; }
   .rights p { margin: .45rem 0; }
   .rights a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  .tribute-reader.memorial-locations[open] { grid-template-rows: auto 1fr; }
+  .memorial-locations dl {
+    width: min(100%, 34rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 7vh, 4rem) .5rem 1rem;
+    font: 400 clamp(1.16rem, 1rem + .7vw, 1.55rem)/1.7 var(--serif);
+  }
+  .memorial-locations dl > div { padding-block: 1rem; }
+  .memorial-locations dl > div + div { border-top: 1px solid var(--rule); }
+  .memorial-locations dt { color: var(--muted); font-size: .85em; }
+  .memorial-locations dd { margin: .28em 0 0; }
+  .memorial-locations dd span { display: inline-block; }
   @media (max-width: 46rem) {
     .photo-frame { aspect-ratio: 1; }
   }
@@ -662,6 +674,7 @@
         <div class="actions">
           <a class="action" id="obituary" data-primary href="https://lyls.pse.im/9vqc9f" target="_blank" rel="noopener noreferrer">龍巖電子訃聞</a>
           <button type="button" class="action" id="tribute-open" aria-haspopup="dialog" aria-controls="tribute-reader">讀告別式追思文</button>
+          <button type="button" class="action" id="memorial-locations-open" aria-haspopup="dialog" aria-controls="memorial-locations">查看塔位與牌位</button>
           <a class="action" id="hero-link" href="#dates">查看時間與地點</a>
           <a class="action" id="birthday-link" href="birthday.html" hidden>媽媽的生日小音樂會</a>
         </div>
@@ -832,6 +845,23 @@
     </footer>
   </dialog>
 
+  <dialog id="memorial-locations" class="tribute-reader memorial-locations" aria-labelledby="memorial-locations-title">
+    <header class="tribute-header">
+      <h1 id="memorial-locations-title">塔位與牌位</h1>
+      <form method="dialog"><button type="submit" class="tribute-action" autofocus>關閉</button></form>
+    </header>
+    <dl>
+      <div>
+        <dt>塔位</dt>
+        <dd>富貴南山 五樓愛區｜<wbr><span>12 排 9 層 3 號</span></dd>
+      </div>
+      <div>
+        <dt>牌位</dt>
+        <dd>富貴南山 六樓菩提區｜<wbr><span>1 排 9 層 3 號</span></dd>
+      </div>
+    </dl>
+  </dialog>
+
   <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-caption">
     <form method="dialog"><button class="action" type="submit" autofocus>關閉照片</button></form>
     <img id="photo-viewer-image" alt="">
@@ -959,6 +989,18 @@
     root.dataset.size = state.size = size.value;
     storage();
   });
+
+  const memorialLocations = byId('memorial-locations');
+  const openMemorialLocations = byId('memorial-locations-open');
+  openMemorialLocations.addEventListener('click', () => memorialLocations.showModal());
+  function showLinkedMemorialLocations() {
+    if (window.location.hash === '#memorial-locations' && !memorialLocations.open) {
+      openMemorialLocations.focus({ preventScroll: true });
+      memorialLocations.showModal();
+    }
+  }
+  window.addEventListener('hashchange', showLinkedMemorialLocations);
+  window.addEventListener('pageshow', showLinkedMemorialLocations, { once: true });
 
   const events = [
     {
