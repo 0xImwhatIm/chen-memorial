@@ -221,6 +221,14 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1976-8') {
+      unmount = mountFramedStory(link, {
+        className: 'sisters-story',
+        title: '九重葛下的姐妹｜互動線稿',
+        src: './sisters.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;

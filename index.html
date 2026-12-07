@@ -428,7 +428,7 @@
     .story-book > .chapter:nth-child(2) { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); }
     .story-book > .chapter:nth-child(2) > img { order: 2; }
   }
-  .chapter > img {
+  .chapter > img, .chapter-photo > img {
     width: auto;
     height: auto;
     max-width: 100%;
@@ -436,6 +436,13 @@
     justify-self: center;
   }
   .chapter > div { max-width: 27em; }
+  .chapter-photo { display: grid; justify-items: center; gap: .75rem; min-width: 0; margin: 0; }
+  .chapter-remembrance {
+    margin: 0;
+    color: var(--ink);
+    font: 500 clamp(1.05rem, 1rem + .4vw, 1.3rem)/1.7 var(--serif);
+    text-align: center;
+  }
   .chapter-year { font-size: .9rem; color: var(--accent); letter-spacing: .1em; }
   .chapter h2 { margin: .25rem 0 .6rem; font: 500 clamp(1.65rem,3vw,2.6rem)/1.35 var(--serif); }
   .chapter-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .35rem; color: var(--accent); }
@@ -448,13 +455,14 @@
     --hair: color-mix(in srgb, var(--ink) 72%, var(--bg));
     --hair-glint: var(--bg);
   }
-  :is(.florence-story, .doorstep-story, .paris-story, .taroko-story, .storybook-story, .tower-bridge-story, .porch-family-story, .alishan-story) { display:block; width:100%; border:0; aspect-ratio:540 / 805; margin-top:.6rem; background:transparent; }
+  :is(.florence-story, .doorstep-story, .paris-story, .taroko-story, .storybook-story, .tower-bridge-story, .porch-family-story, .alishan-story, .sisters-story) { display:block; width:100%; border:0; aspect-ratio:540 / 805; margin-top:.6rem; background:transparent; }
   .doorstep-story { aspect-ratio:500 / 730; }
   :is(.paris-story, .taroko-story) { aspect-ratio:760 / 650; }
   .storybook-story { aspect-ratio:760 / 700; }
   .tower-bridge-story { aspect-ratio:1180 / 990; }
   .porch-family-story { aspect-ratio:1180 / 990; }
   .alishan-story { aspect-ratio:824 / 1200; }
+  .sisters-story { aspect-ratio:758 / 1190; }
   .rest-scene svg { display: block; width: 100%; height: auto; }
   .rest-scene .pp { fill: var(--scene-paper); }
   .rest-scene.riverside-story {
@@ -686,7 +694,11 @@
       </nav>
       <div class="story-book" id="story-book">
         <article class="chapter">
-          <img src="assets/album/1977-2.webp" alt="1977 年，媽媽靠在窗邊的椅子上。" loading="lazy">
+          <figure class="chapter-photo">
+            <figcaption id="family-remembrance" class="chapter-remembrance" lang="nan-Hant-TW" hidden>佇今仔日，媽媽轉去伊上愛的台南老家矣。<br>
+              陪伴序大人佮上疼伊的阿媽，無牽無掛，無病無痛矣。</figcaption>
+            <img src="assets/album/1977-2.webp" alt="1977 年，媽媽靠在窗邊的椅子上。" loading="lazy">
+          </figure>
           <div>
             <p class="chapter-year">1977</p>
             <h2>窗邊的媽媽</h2>
@@ -1368,6 +1380,8 @@
   const daysFree = byId('days-free');
   const slidesById = new Map(slides.map(slide => [slide.id, slide]));
   const firstStoryDay = Date.UTC(2026, 10, 21) / memorialCalendar.dayMs;
+  const familyRemembranceDay = Date.UTC(2026, 11, 6) / memorialCalendar.dayMs;
+  const familyRemembrance = byId('family-remembrance');
   const archive = byId('story-archive');
   const storyDate = byId('story-page-date');
   const previousStory = byId('story-previous');
@@ -1404,6 +1418,7 @@
         card.description.textContent = description;
         card.link.dataset.slide = id;
       }
+      familyRemembrance.hidden = day !== familyRemembranceDay;
       displayedDay = day;
     }
     const label = `${day > today ? '預覽' : archivedDay === null ? '今天' : '回看'} · ${storyDateFormat.format(day * memorialCalendar.dayMs)}`;
@@ -1589,7 +1604,7 @@
   });
 </script>
 <script type="module" src="assets/tribute/reader.js"></script>
-<script type="module" src="assets/rest-scene/story-animations.js?v=26"></script>
+<script type="module" src="assets/rest-scene/story-animations.js?v=27"></script>
 <script type="module" src="assets/rest-scene/lotus-bloom.js"></script>
 </body>
 </html>
