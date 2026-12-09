@@ -229,6 +229,14 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1984-1') {
+      unmount = mountFramedStory(link, {
+        className: 'caterpillar-tree-story',
+        title: '樹下的親子照｜互動線稿',
+        src: './caterpillar-tree.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
