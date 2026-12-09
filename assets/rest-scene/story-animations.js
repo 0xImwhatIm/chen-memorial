@@ -237,6 +237,14 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1982-5') {
+      unmount = mountFramedStory(link, {
+        className: 'boat-nap-story',
+        title: '把孩子抱近一點｜互動線稿',
+        src: './boat-nap.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
