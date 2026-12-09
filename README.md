@@ -29,6 +29,12 @@
 
 ## 更新紀錄
 
+### 2026-12-09｜12 月 9 日故事〈樹下的親子照〉
+
+- 發布《樹下的親子照》互動線稿，綁定照片 `1984-1`，隨台灣時間 12 月 9 日的每日故事出現，同日另一則為〈廣場上的小小身影〉。點樹幹後樹梢搖晃，毛毛蟲從樹上掉落，媽媽和兩個孩子嚇了一大跳，動作結束後自動復原。
+- 本機預覽與正式站皆已驗證 12 月 9 日排程與 12 月 8 日回看切換、直達預覽連結、桌機滑鼠與鍵盤（Enter／Space）、模擬手機觸控、日夜同步、動畫框高度及減少動態模式。已比對正式站首頁、動畫掛載程式與動畫檔的 SHA-256，均與發布提交相符。
+- [12 月 9 日故事](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1984-1&preview=1#story-chapters) · [發布提交 929e2ea](https://github.com/0xImwhatIm/chen-memorial/commit/929e2eaa2d87cb262c28ada1fb5b284ffbe35fe4) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/48301226079)
+
 ### 2026-12-07｜新增塔位與牌位專區
 
 - 首頁在「讀告別式追思文」旁新增「查看塔位與牌位」，使用相同閱讀介面，分列家屬提供的兩筆位置。
