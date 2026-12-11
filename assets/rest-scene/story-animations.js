@@ -253,6 +253,14 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === 'grad-2') {
+      unmount = mountFramedStory(link, {
+        className: 'grad-bouquet-story',
+        title: '花束的顏色｜互動線稿',
+        src: './grad-bouquet.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
