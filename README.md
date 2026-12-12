@@ -29,6 +29,15 @@
 
 ## 更新紀錄
 
+### 2026-12-13｜調整 12 月 12 日與 12 月 13 日故事動畫排版比例與底紙透明呈現
+
+- 依家屬審閱確立每日故事配對版面原則並套用至 12 月 12 日〈花束的顏色〉（`grad-2`）與 12 月 13 日〈窗邊的親子時光〉（`1977-47993fd58e71-1`）：
+  1. **照片與動畫等比例平衡**：透過 `story-animations.js`（`?v=33`）傳入 `pairedRatio` 並在 `index.html` 以 CSS Grid 與 `:has()`（附 `@supports not selector(:has(*))` 降級）鎖定兩側高度與頂部齊平，使照片與動畫呈現 1:1 視覺比例（桌機實測 12/12 皆為 `315×480`、12/13 皆為 `347×480`）。
+  2. **漂浮於網頁底紙上方**：移除 `grad-bouquet.html?v=2` 與 `rocking-chair.html?v=2` 在嵌入模式下的 `figure`／`figcaption`／`#scene` 色塊底背景，日間模式同步透出網頁底紙紋理，夜間模式則維持夜空與柔光字色。
+  3. **故事敘述跟隨靜態照片側**：年份、標題、說明文字與「到相簿看這張照片」連結改排於靜態照片下方同側，動畫與互動提示獨立成側並維持雙則左右交錯節奏。
+- 本機預覽與正式站皆已驗證 12/12 與 12/13 的桌機日／夜版面、雙向排程回看、滑鼠／鍵盤／手機觸控互動、無水平溢出及減少動態模式，並比對正式站首頁、掛載程式與兩支動畫檔的 SHA-256，均與發布提交相符。
+- [12 月 12 日故事](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=grad-2&preview=1&birthday=off#story-chapters) · [12 月 13 日故事](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1977-47993fd58e71-1&preview=1&birthday=off#story-chapters) · [發布提交 e5fb027](https://github.com/0xImwhatIm/chen-memorial/commit/e5fb027a33488b9249218545dc08c57fea8a2bf2) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/48994075598)
+
 ### 2026-12-12｜12 月 13 日故事〈窗邊的親子時光〉
 
 - 發布《窗邊的親子時光》木搖椅哄睡與生日祝福互動線稿，綁定照片 `1977-47993fd58e71-1`，隨台灣時間 12 月 13 日（媽媽生日當天）的一般每日故事出現（同日另一則為〈沿著木欄遠望〉；12/11–12/16 生日季期間可從生日頁切回一般故事或以 `birthday=off` 觀看）。木頭搖椅連同媽媽與懷裡的小哥哥輕柔搖晃，復古花布窗簾微動，窗邊飄出三顆搖籃曲音符；點一下小嬰兒後他會咯咯咯地開心大笑、晃動手腳，媽媽跟著露出溫柔微笑，窗邊亮處隨即浮現「生日快樂」四個字與金色星芒（夜間模式窗外換為彎月星空），約 6.4 秒後自動回到搖晃哄睡。
