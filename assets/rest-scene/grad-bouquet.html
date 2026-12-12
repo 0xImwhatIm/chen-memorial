@@ -72,10 +72,15 @@
     text-anchor:middle;
   }
   .status { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  :root[data-embedded] { overflow:hidden }
+  :root[data-embedded] { overflow:hidden; background:transparent; --text:#5f5248 }
+  :root[data-embedded][data-theme="night"] { --text:#d9c9c6 }
+  :root[data-embedded]:not([data-theme="night"]) { --sky:transparent; --blessing-halo:#f4ecdc }
   :root[data-embedded] body { background:transparent }
   :root[data-embedded] main { width:100%; margin:0 }
   :root[data-embedded] header { display:none }
+  :root[data-embedded] figure { border-radius:0; overflow:visible; background:transparent }
+  :root[data-embedded] #scene { background:transparent }
+  :root[data-embedded] figcaption { background:transparent; padding:.5rem 0 0 }
 </style>
 </head>
 <body>

@@ -436,6 +436,81 @@
     justify-self: center;
   }
   .chapter > div { max-width: 27em; }
+  .chapter:has(> .chapter-animation) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "photo anim"
+      "copy  anim";
+    align-items: start;
+    column-gap: clamp(1.5rem, 4.5vw, 4rem);
+    row-gap: 1.05rem;
+  }
+  .chapter:has(> .chapter-animation) > :is(.chapter-photo, img) {
+    grid-area: photo;
+    justify-self: center;
+  }
+  .chapter:has(> .chapter-animation) > div {
+    grid-area: copy;
+    justify-self: center;
+    inline-size: min(100%, max(20rem, calc(min(65vh, 30rem) * var(--paired-media-ratio, .72))));
+    max-inline-size: 100%;
+  }
+  .chapter:has(> .chapter-animation) > .chapter-animation {
+    grid-area: anim;
+    justify-self: center;
+    align-self: start;
+    margin-block-start: 0;
+    inline-size: min(100%, calc(min(65vh, 30rem) * var(--paired-media-ratio, .72)));
+  }
+  @media (min-width: 42.01rem) {
+    .story-book > .chapter:nth-child(2):has(> .chapter-animation) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        "anim photo"
+        "anim copy";
+    }
+    .story-book > .chapter:nth-child(2):has(> .chapter-animation) > img { order: 0; }
+  }
+  @supports not selector(:has(*)) {
+    .chapter[data-story-layout="paired"] {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "photo anim"
+        "copy  anim";
+      align-items: start;
+      column-gap: clamp(1.5rem, 4.5vw, 4rem);
+      row-gap: 1.05rem;
+    }
+    .chapter[data-story-layout="paired"] > .chapter-photo,
+    .chapter[data-story-layout="paired"] > img {
+      grid-area: photo;
+      justify-self: center;
+    }
+    .chapter[data-story-layout="paired"] > div {
+      grid-area: copy;
+      justify-self: center;
+      inline-size: min(100%, max(20rem, calc(min(65vh, 30rem) * var(--paired-media-ratio, .72))));
+      max-inline-size: 100%;
+    }
+    .chapter[data-story-layout="paired"] > .chapter-animation {
+      grid-area: anim;
+      justify-self: center;
+      align-self: start;
+      margin-block-start: 0;
+      inline-size: min(100%, calc(min(65vh, 30rem) * var(--paired-media-ratio, .72)));
+    }
+    @media (min-width: 42.01rem) {
+      .story-book > .chapter:nth-child(2)[data-story-layout="paired"] {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+          "anim photo"
+          "anim copy";
+      }
+      .story-book > .chapter:nth-child(2)[data-story-layout="paired"] > img { order: 0; }
+    }
+  }
   .chapter-photo { display: grid; justify-items: center; gap: .75rem; min-width: 0; margin: 0; }
   .chapter-remembrance {
     margin: 0;
@@ -523,6 +598,16 @@
   }
   @media (max-width: 42rem) {
     .chapter { grid-template-columns: minmax(0,1fr); gap: .7rem; }
+    .chapter:has(> .chapter-animation),
+    .chapter[data-story-layout="paired"] {
+      grid-template-columns: minmax(0,1fr);
+      grid-template-rows: auto;
+      grid-template-areas:
+        "photo"
+        "copy"
+        "anim";
+      gap: .85rem;
+    }
     [data-variant="story"] .hero h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); }
     [data-variant="guide"] .hero, [data-variant="guide"] .dates { padding-inline: 0; }
   }
@@ -578,7 +663,7 @@
   @media (min-width: 47rem) {
     .photo-caption { min-block-size: calc(2.9em + 1.04rem); }
   }
-  .photo-frame img, .chapter > img, .cover img, .photo-viewer img, .vote-notice-scan {
+  .photo-frame img, .chapter > img, .chapter-photo > img, .cover img, .photo-viewer img, .vote-notice-scan {
     filter: drop-shadow(0 3px 3px rgb(43 29 21 / 15%))
             drop-shadow(0 10px 10px rgb(43 29 21 / 17%));
   }
@@ -1651,7 +1736,7 @@
   });
 </script>
 <script type="module" src="assets/tribute/reader.js"></script>
-<script type="module" src="assets/rest-scene/story-animations.js?v=32"></script>
+<script type="module" src="assets/rest-scene/story-animations.js?v=33"></script>
 <script type="module" src="assets/rest-scene/lotus-bloom.js"></script>
 </body>
 </html>

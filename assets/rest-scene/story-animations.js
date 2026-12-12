@@ -133,10 +133,11 @@ function mount(link, isTree) {
   };
 }
 
-function mountFramedStory(link, { className, title, src }) {
+function mountFramedStory(link, { className, title, src, pairedRatio }) {
   const frame = document.createElement('iframe');
   const theme = document.documentElement;
-  frame.className = className;
+  const chapter = pairedRatio ? link.closest('.chapter') : null;
+  frame.className = pairedRatio ? `${className} chapter-animation` : className;
   frame.title = title;
   frame.loading = 'lazy';
   frame.src = new URL(src, import.meta.url);
@@ -157,11 +158,21 @@ function mountFramedStory(link, { className, title, src }) {
     sizeObserver.observe(art);
   });
   themeObserver.observe(theme, { attributes: true, attributeFilter: ['data-theme'] });
-  link.after(frame);
+  if (chapter) {
+    chapter.dataset.storyLayout = 'paired';
+    chapter.style.setProperty('--paired-media-ratio', String(pairedRatio));
+    chapter.append(frame);
+  } else {
+    link.after(frame);
+  }
   return () => {
     themeObserver.disconnect();
     sizeObserver?.disconnect();
     frame.remove();
+    if (chapter) {
+      delete chapter.dataset.storyLayout;
+      chapter.style.removeProperty('--paired-media-ratio');
+    }
   };
 }
 
@@ -257,7 +268,8 @@ export function bindStoryAnimation(link) {
       unmount = mountFramedStory(link, {
         className: 'grad-bouquet-story',
         title: '花束的顏色｜互動線稿',
-        src: './grad-bouquet.html',
+        src: './grad-bouquet.html?v=2',
+        pairedRatio: 772 / 1177,
       });
       return;
     }
@@ -265,7 +277,8 @@ export function bindStoryAnimation(link) {
       unmount = mountFramedStory(link, {
         className: 'rocking-chair-story',
         title: '窗邊的親子時光｜互動線稿',
-        src: './rocking-chair.html',
+        src: './rocking-chair.html?v=2',
+        pairedRatio: 851 / 1176,
       });
       return;
     }
