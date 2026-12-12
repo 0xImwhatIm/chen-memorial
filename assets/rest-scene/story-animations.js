@@ -261,6 +261,14 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1977-47993fd58e71-1') {
+      unmount = mountFramedStory(link, {
+        className: 'rocking-chair-story',
+        title: '窗邊的親子時光｜互動線稿',
+        src: './rocking-chair.html',
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
