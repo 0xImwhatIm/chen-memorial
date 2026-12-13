@@ -29,6 +29,12 @@
 
 ## 更新紀錄
 
+### 2026-12-13｜移除晉塔後已結束的「佛堂暫厝」欄位
+
+- 12 月 6 日晉塔儀式已圓滿完成，依家屬確認自「重要日期與交通」區塊移除原「佛堂暫厝」（龍巖民權會館佛堂）欄位；既有四場歷史行程卡片（含「12/6 晉塔（已完成）」）與頁首「查看塔位與牌位」彈窗維持保留。
+- 本機預覽與正式站皆已驗證故事版與追思版的桌機與模擬手機版（`390×844`）、日／夜切換、四場行程展開與「查看塔位與牌位」彈窗操作正常、無水平溢出且頁面不再出現「佛堂暫厝」字樣；亦比對正式站 `index.html` 的 SHA-256（`baad274e...`），與發布提交相符。
+- [追思版行程區](https://0ximwhatim.github.io/chen-memorial/?view=editorial#dates) · [故事版](https://0ximwhatim.github.io/chen-memorial/?view=story&birthday=off#dates) · [發布提交 25eb6e5](https://github.com/0xImwhatIm/chen-memorial/commit/25eb6e54f6b521755fb7f5004969d7d69fd09c43) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/49121494011)
+
 ### 2026-12-13｜統一配對故事頁上下兩則的跨欄視覺平衡
 
 - 凡 `#story-book` 包含配對動畫章節（2026-12-12 起的新版互動故事），桌機版上下兩則 `.chapter` 皆改以對稱雙欄（`minmax(0, 1fr) minmax(0, 1fr)` 與相同欄距 `clamp(1.5rem, 4.5vw, 4rem)`）排版，並透過 `.story-book:has(> .chapter > .chapter-animation)` 與 `story-animations.js?v=35` 同步維護的 `data-has-paired`（供 `@supports not selector(:has(*))` 降級）套用至整頁；未配對的另一則故事文字欄同步置中對齊於同欄（`min(100%, 22rem)`），使上則與下則的照片、動畫與文字共用同一組左右視覺中軸線（`cx = 225.6px`／`734.4px`），不影響 12/11 以前未配對頁面的既有版面。
