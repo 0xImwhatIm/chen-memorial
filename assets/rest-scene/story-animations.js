@@ -133,10 +133,20 @@ function mount(link, isTree) {
   };
 }
 
+function syncBookPairedState(book) {
+  if (!book) return;
+  if (book.querySelector(':scope > .chapter[data-story-layout="paired"]')) {
+    book.dataset.hasPaired = '1';
+  } else {
+    delete book.dataset.hasPaired;
+  }
+}
+
 function mountFramedStory(link, { className, title, src, pairedRatio }) {
   const frame = document.createElement('iframe');
   const theme = document.documentElement;
   const chapter = pairedRatio ? link.closest('.chapter') : null;
+  const book = chapter?.closest('.story-book') ?? null;
   frame.className = pairedRatio ? `${className} chapter-animation` : className;
   frame.title = title;
   frame.loading = 'lazy';
@@ -162,6 +172,7 @@ function mountFramedStory(link, { className, title, src, pairedRatio }) {
     chapter.dataset.storyLayout = 'paired';
     chapter.style.setProperty('--paired-media-ratio', String(pairedRatio));
     chapter.append(frame);
+    syncBookPairedState(book);
   } else {
     link.after(frame);
   }
@@ -172,6 +183,7 @@ function mountFramedStory(link, { className, title, src, pairedRatio }) {
     if (chapter) {
       delete chapter.dataset.storyLayout;
       chapter.style.removeProperty('--paired-media-ratio');
+      syncBookPairedState(book);
     }
   };
 }
