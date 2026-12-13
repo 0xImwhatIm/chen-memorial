@@ -29,6 +29,15 @@
 
 ## 更新紀錄
 
+### 2026-12-13｜於「塔位與牌位」專區補上媽媽肖像與塔位照片
+
+- 於「查看塔位與牌位」（`#memorial-locations`）專區新增兩張實拍照片，皆以 WebP 優化（去除 EXIF）並直接浮於網站日／夜紙紋底圖上方，無色塊或卡片外框：
+  1. `assets/locations/urn-portrait.webp`（`920×1094`）：將骨灰罐上的媽媽橢圓肖像照精準去背為透明背景橢圓，陰影沿橢圓輪廓自然浮於紙面。
+  2. `assets/locations/columbarium-niche.webp`（`1110×1474`）：富貴南山五樓愛區塔位與黑花崗骨灰罐實景照。
+- 桌機版兩張照片等高並排置中於塔位／牌位文字下方（`h = 324px`、頂底齊平），手機版（`390×844`）垂直置中堆疊且無水平溢出；兩張照片皆可點按或以鍵盤開啟既有 `#photo-viewer` 放大檢視，關閉後焦點回到原按鈕且維持專區開啟。
+- 本機預覽與正式站皆已驗證日／夜模式、特大字級、直達連結（`#memorial-locations`）、手機與桌機置中／等高對齊、透明底紙浮出效果及放大檢視互動，正式站零主控台錯誤；亦比對正式站 `index.html`、`urn-portrait.webp` 與 `columbarium-niche.webp` 的 SHA-256，均與發布提交相符。
+- [塔位與牌位專區](https://0ximwhatim.github.io/chen-memorial/?view=story&birthday=off#memorial-locations) · [發布提交 a106b1b](https://github.com/0xImwhatIm/chen-memorial/commit/a106b1b5a462339fdfd8b0cbea1ad58c34f3206c) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/49122703494)
+
 ### 2026-12-13｜移除晉塔後已結束的「佛堂暫厝」欄位
 
 - 12 月 6 日晉塔儀式已圓滿完成，依家屬確認自「重要日期與交通」區塊移除原「佛堂暫厝」（龍巖民權會館佛堂）欄位；既有四場歷史行程卡片（含「12/6 晉塔（已完成）」）與頁首「查看塔位與牌位」彈窗維持保留。
