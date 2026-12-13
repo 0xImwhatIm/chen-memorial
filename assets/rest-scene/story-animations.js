@@ -282,6 +282,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1977-47993fd58e71-3') {
+      unmount = mountFramedStory(link, {
+        className: 'villa-path-story',
+        title: '關子嶺別墅前的合照｜互動線稿',
+        src: './villa-path.html',
+        pairedRatio: 858 / 1178,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
