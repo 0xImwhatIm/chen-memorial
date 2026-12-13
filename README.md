@@ -29,6 +29,12 @@
 
 ## 更新紀錄
 
+### 2026-12-13｜統一配對故事頁上下兩則的跨欄視覺平衡
+
+- 凡 `#story-book` 包含配對動畫章節（2026-12-12 起的新版互動故事），桌機版上下兩則 `.chapter` 皆改以對稱雙欄（`minmax(0, 1fr) minmax(0, 1fr)` 與相同欄距 `clamp(1.5rem, 4.5vw, 4rem)`）排版，並透過 `.story-book:has(> .chapter > .chapter-animation)` 與 `story-animations.js?v=35` 同步維護的 `data-has-paired`（供 `@supports not selector(:has(*))` 降級）套用至整頁；未配對的另一則故事文字欄同步置中對齊於同欄（`min(100%, 22rem)`），使上則與下則的照片、動畫與文字共用同一組左右視覺中軸線（`cx = 225.6px`／`734.4px`），不影響 12/11 以前未配對頁面的既有版面。
+- 本機預覽與正式站皆已驗證 12/12〈花束的顏色〉、12/13〈窗邊的親子時光〉與 12/14〈關子嶺別墅前的合照〉的上下欄中軸對齊（左右偏差均在 `0.2px` 內，照片與動畫高度誤差在 `0.5px` 內）、12/11 非配對頁無回歸、桌機日／夜模式與模擬手機單欄無溢出，並重測滑鼠、鍵盤、觸控與減少動態模式；亦比對正式站 `index.html` 與 `story-animations.js` 的 SHA-256，均與發布提交相符。此項跨欄視覺平衡規範已同步補入專案 `SKILL.md`、`AGENTS.md` 與私人備份庫。
+- [12 月 12 日故事](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=grad-2&preview=1&birthday=off#story-chapters) · [12 月 13 日故事](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1977-47993fd58e71-1&preview=1&birthday=off#story-chapters) · [12 月 14 日故事](https://0ximwhatim.github.io/chen-memorial/?view=story&storyPhoto=1977-47993fd58e71-3&preview=1&birthday=off#story-chapters) · [發布提交 ee358f1](https://github.com/0xImwhatIm/chen-memorial/commit/ee358f1deeb657e89b693a7c9f2dc0e6486038cc) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/49119248212)
+
 ### 2026-12-13｜12 月 14 日故事〈關子嶺別墅前的合照〉
 
 - 發布《關子嶺別墅前的合照》山間別墅庭園互動線稿，綁定照片 `1977-47993fd58e71-3`，隨台灣時間 12 月 14 日的一般每日故事出現（同日另一則為〈廣場上的雕像〉；12/11–12/16 生日季期間可從生日頁切回一般故事或以 `birthday=off` 觀看），並依家屬確認將故事標題與說明更新為「關子嶺別墅前的合照」與爸爸、媽媽、孩子同框的敘述。畫面重現關子嶺斜屋頂別墅、石板小徑、豐富盛開的花草庭園與後方層疊遠山；點一下媽媽懷裡的小嬰兒，他會開心地高舉雙手揮動、笑成彎眼，爸爸和媽媽隨即轉頭相視一笑，身旁飄起微光與花瓣，約 5.6 秒後自動復原。
