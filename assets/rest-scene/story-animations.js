@@ -303,6 +303,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1986-f7e82cd819a3-2') {
+      unmount = mountFramedStory(link, {
+        className: 'totem-house-story',
+        title: '石板屋前的淺藍洋裝｜互動線稿',
+        src: './totem-house.html',
+        pairedRatio: 1168 / 820,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
