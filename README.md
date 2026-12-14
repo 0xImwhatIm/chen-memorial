@@ -29,6 +29,14 @@
 
 ## 更新紀錄
 
+### 2026-12-14｜「塔位與牌位」專區加入淡金色藤紋畫框線稿動畫與去背淡化骨灰罈背景
+
+- 依家屬需求升級「查看塔位與牌位」（`#memorial-locations`）專區視覺呈現：
+  1. **淡金色藤紋畫框線稿動畫**（`assets/rest-scene/memorial-vine-frame.js?v=1`）：沿著媽媽橢圓肖像照邊框以手繪線稿動態長出淡金色雙主藤、交織副藤、細捲藤鬚、對稱嫩葉與五瓣櫻花，於點入或直達 `#memorial-locations` 頁面後自動啟動繪製（重開時重新生長；啟用「減少動態效果」時立即顯示完整金色藤框），日／夜模式自動切換典雅香檳金與微光柔金。
+  2. **去背骨灰罈淡化背景**（`assets/locations/urn-cutout.webp`，`544×750`）：從塔位實景照單獨精準去背切出黑花崗骨灰罈（移除原 `columbarium-niche.webp`），以柔邊漸淡遮罩搭配日間 `multiply`、夜間 `screen` 混合模式融入頁面背景，同時完整保留原本的紙質底紋，不干擾前景塔位文字與媽媽肖像。
+- 本機預覽與正式站皆已驗證桌機（`1280×900`）與模擬手機（`390×844`）日／夜模式、紙紋底圖保留、進頁自動繪製觸發、減少動態模式、`#memorial-locations` 直達連結、置中對齊、無水平溢出及點圖放大回焦正常，正式站零主控台錯誤；並比對正式站 `index.html`、`memorial-vine-frame.js`、`urn-cutout.webp` 與 `urn-portrait.webp` 的 SHA-256，均與發布提交相符。
+- [塔位與牌位專區](https://0ximwhatim.github.io/chen-memorial/?view=story&birthday=off#memorial-locations) · [發布提交 efc44bd](https://github.com/0xImwhatIm/chen-memorial/commit/efc44bd1042c344e29e0bc1e2676374db7540242) · [Pages 部署](https://github.com/0xImwhatIm/chen-memorial/actions/runs/49124164756)
+
 ### 2026-12-13｜於「塔位與牌位」專區補上媽媽肖像與塔位照片
 
 - 於「查看塔位與牌位」（`#memorial-locations`）專區新增兩張實拍照片，皆以 WebP 優化（去除 EXIF）並直接浮於網站日／夜紙紋底圖上方，無色塊或卡片外框：
