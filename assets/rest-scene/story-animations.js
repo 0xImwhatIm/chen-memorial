@@ -330,6 +330,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1984-444ad54aadac-1') {
+      unmount = mountFramedStory(link, {
+        className: 'birthday-cake-story',
+        title: '靠近一點拍張照｜互動線稿',
+        src: './birthday-cake.html',
+        pairedRatio: 1179 / 795,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
