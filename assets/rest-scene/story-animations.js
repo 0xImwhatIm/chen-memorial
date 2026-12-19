@@ -339,6 +339,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1982-cc90dfb344c2-4') {
+      unmount = mountFramedStory(link, {
+        className: 'lake-carp-story',
+        title: '棚下看水｜互動線稿',
+        src: './lake-carp.html',
+        pairedRatio: 830 / 1179,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
