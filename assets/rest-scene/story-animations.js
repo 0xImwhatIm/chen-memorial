@@ -348,6 +348,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1979-1') {
+      unmount = mountFramedStory(link, {
+        className: 'room-dresses-story',
+        title: '房間的一角｜互動線稿',
+        src: './room-dresses.html',
+        pairedRatio: 1176 / 837,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
