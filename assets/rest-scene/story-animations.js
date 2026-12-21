@@ -366,6 +366,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1982-3') {
+      unmount = mountFramedStory(link, {
+        className: 'alishan-spirits-story',
+        title: '大樹旁的合影｜互動線稿',
+        src: './alishan-spirits.html',
+        pairedRatio: 1180 / 829,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
