@@ -375,6 +375,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1981-e1e45c6ca0ee-1') {
+      unmount = mountFramedStory(link, {
+        className: 'family-mecha-story',
+        title: '在家抱著孩子｜互動線稿',
+        src: './family-mecha.html',
+        pairedRatio: 832 / 1177,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
