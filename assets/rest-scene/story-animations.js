@@ -402,6 +402,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1985-4') {
+      unmount = mountFramedStory(link, {
+        className: 'mountain-swing-story',
+        title: '山景裡的合照｜互動線稿',
+        src: './mountain-swing.html',
+        pairedRatio: 775 / 1175,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
