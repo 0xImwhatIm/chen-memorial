@@ -411,6 +411,15 @@ export function bindStoryAnimation(link) {
       });
       return;
     }
+    if (photoId === '1982-cc90dfb344c2-5') {
+      unmount = mountFramedStory(link, {
+        className: 'pillar-sparrow-story',
+        title: '門柱旁的一家人｜互動線稿',
+        src: './pillar-sparrow.html',
+        pairedRatio: 851 / 1177,
+      });
+      return;
+    }
     if (photoId === '1982-4') {
       unmount = mountFramedStory(link, { className: 'doorstep-story', title: '門口的家人｜互動線稿動畫', src: './doorstep.html' });
       return;
